@@ -233,6 +233,8 @@
       name.classList.add('is-rising'); mark(name);
       tl.from(a.chars, { yPercent: 120, duration: 1.2, stagger: 0.035 }, 0.1)
         .from(b.chars, { yPercent: 120, duration: 1.2, stagger: 0.035 }, 0.26);
+      var photo = $('.side__photo', name);   /* the portrait opens upward, like the letters rising */
+      if (photo) tl.from(mark(photo), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.5);
       var dot = $('.dot', name);       /* the red dot lands last */
       if (dot) tl.from(mark(dot), { y: function () { return -px(name, 0.5); }, opacity: 0, duration: 1, ease: 'power3.out' }, 0.9);
       tl.call(function () {

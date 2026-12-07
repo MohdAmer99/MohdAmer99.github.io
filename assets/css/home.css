@@ -40,6 +40,12 @@ html.pg-home{
 .side__name span{display:block}
 .side__name .dot{display:inline-block;width:.088em;height:.088em;border-radius:50%;background:var(--red);margin-left:.035em}
 .side__name.is-rising .l1,.side__name.is-rising .l2{clip-path:inset(-.4em -.3em -.06em -.3em)}   /* the letters rise from a mask (motion.js) */
+/* portrait: a print-style 4:5 plate set into the "Amer" line, one line-box tall (cap top to descender), in the
+   grayscale of the project thumbnails; colour on hover, as they are */
+.side__name .side__photo{display:inline-block;position:relative;width:.704em;height:.88em;margin-left:.16em;vertical-align:top;overflow:hidden;background:var(--canvas-2);box-shadow:0 0 0 1px rgba(17,17,17,.08)}
+.side__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.side__photo::after{content:"";position:absolute;left:0;bottom:0;width:22%;height:max(3px,.035em);background:var(--red)}   /* the red mark, as on the hook */
+@media (hover:hover){.side__name:hover .side__photo img{filter:none;transform:scale(1.04)}}
 
 /* role line: "Emergency Nurse Specialist | Clinical Quality Analyst"; the two roles stack where one line would not fit */
 .side__roles{display:flex;flex-wrap:wrap;align-items:center;margin-top:clamp(16px,2.3vh,22px);font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.005em;color:var(--ink)}
