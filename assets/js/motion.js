@@ -233,8 +233,6 @@
       name.classList.add('is-rising'); mark(name);
       tl.from(a.chars, { yPercent: 120, duration: 1.2, stagger: 0.035 }, 0.1)
         .from(b.chars, { yPercent: 120, duration: 1.2, stagger: 0.035 }, 0.26);
-      var photo = $('.side__photo', name);   /* the portrait opens upward, like the letters rising */
-      if (photo) tl.from(mark(photo), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.5);
       var dot = $('.dot', name);       /* the red dot lands last */
       if (dot) tl.from(mark(dot), { y: function () { return -px(name, 0.5); }, opacity: 0, duration: 1, ease: 'power3.out' }, 0.9);
       tl.call(function () {
@@ -259,6 +257,15 @@
     var cv = $('.side__cv', side);
     if (cv) { cv.style.transition = 'background-color .3s, color .3s'; tl.call(function () { cv.style.transition = ''; }, null, 2.2); }
     rise(cv, tl, 0.8, { y: 12 });
+    /* the portrait: the red slash draws up, the figure rises out of the stats hairline, the square lands */
+    var fig = $('.side__fig', side);
+    if (fig) {
+      var sl = $('.side__slash', fig), sq = $('.side__sq', fig), pic = $('picture', fig), tag = $('.side__tag', fig);
+      if (sl) tl.from(mark(sl), { scaleY: 0, duration: 1.1, ease: 'power3.inOut', clearProps: 'scale' }, 0.55);
+      if (pic) tl.from(mark(pic), { yPercent: 18, opacity: 0, duration: 1.4, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.75);
+      if (sq) tl.from(mark(sq), { scale: 0, duration: 0.6, ease: 'back.out(2)', clearProps: 'scale' }, 1.3);
+      if (tag) rise(tag, tl, 1.2, { y: 10 });
+    }
     /* the section nav: items come in one by one and their hairlines draw (desktop; on phones the nav is not shown) */
     var nav = $('.side-nav', side);
     if (nav && nav.getClientRects().length) {

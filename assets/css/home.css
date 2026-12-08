@@ -40,12 +40,6 @@ html.pg-home{
 .side__name span{display:block}
 .side__name .dot{display:inline-block;width:.088em;height:.088em;border-radius:50%;background:var(--red);margin-left:.035em}
 .side__name.is-rising .l1,.side__name.is-rising .l2{clip-path:inset(-.4em -.3em -.06em -.3em)}   /* the letters rise from a mask (motion.js) */
-/* portrait: a print-style 4:5 plate set into the "Amer" line, one line-box tall (cap top to descender), in the
-   grayscale of the project thumbnails; colour on hover, as they are */
-.side__name .side__photo{display:inline-block;position:relative;width:.704em;height:.88em;margin-left:.16em;vertical-align:top;overflow:hidden;background:var(--canvas-2);box-shadow:0 0 0 1px rgba(17,17,17,.08)}
-.side__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
-.side__photo::after{content:"";position:absolute;left:0;bottom:0;width:22%;height:max(3px,.035em);background:var(--red)}   /* the red mark, as on the hook */
-@media (hover:hover){.side__name:hover .side__photo img{filter:none;transform:scale(1.04)}}
 
 /* role line: "Emergency Nurse Specialist | Clinical Quality Analyst"; the two roles stack where one line would not fit */
 .side__roles{display:flex;flex-wrap:wrap;align-items:center;margin-top:clamp(16px,2.3vh,22px);font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.005em;color:var(--ink)}
@@ -67,6 +61,19 @@ html.pg-home{
 
 /* section nav (desktop): a hairline that grows on the active section; the labels never move */
 .side-nav{display:none}
+
+/* portrait poster: a grayscale cut-out standing on the stats hairline, a red slash and square behind it, a vertical
+   caption on the edge (the editorial poster language of the hook). Phones and tablets: a band after the CV button;
+   desktop: the column beside the CV button and the section nav (see the 1024px block) */
+.side__fig{position:relative;height:clamp(330px,98vw,440px);margin:clamp(26px,7vw,40px) 0 0;overflow:hidden;pointer-events:none}
+.side__fig picture{position:absolute;inset:0;display:block}
+.side__fig img{position:absolute;left:50%;bottom:0;width:auto;height:96%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(17,17,17,.10))}
+.side__slash{position:absolute;left:0;right:0;top:0;height:82%;background:var(--red);clip-path:polygon(70% 0,86% 0,58% 100%,42% 100%);transform-origin:50% 100%}
+.side__sq{position:absolute;right:3%;top:30%;width:clamp(18px,5vw,26px);aspect-ratio:1;background:var(--red)}
+.side__tag{position:absolute;right:0;bottom:14px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.side__tag i{font-style:normal;color:var(--red);margin:.4em 0}
+.side:has(.side__fig) .side__bottom{margin-top:0}
+@media (min-width:600px) and (max-width:1023px){.side__slash{clip-path:polygon(64% 0,74% 0,56% 100%,46% 100%)}}
 
 /* 2 x 2 stats (they roll in like the impact numbers: motion.js, numbers()) */
 .side__bottom{margin-top:30px}
@@ -101,6 +108,16 @@ html.pg-home{
   .side-nav a.is-active .side-nav__line{transform:scaleX(1);background:var(--ink)}
   .side-nav a:focus-visible{outline-offset:2px}
   .side__bottom{margin-top:clamp(14px,2.4vh,24px)}
+  /* the portrait takes the column beside the CV button and the nav, down to the stats hairline */
+  .side__top{flex:1 1 auto;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;
+    grid-template-areas:"name name" "roles roles" "hook hook" "cv fig" "nav fig";column-gap:clamp(12px,1.4vw,24px)}
+  .side__name{grid-area:name}.side__roles{grid-area:roles}.hook{grid-area:hook}
+  .side__cv{grid-area:cv;justify-self:start}.side-nav{grid-area:nav}
+  .side__fig{grid-area:fig;height:auto;min-height:0;margin:clamp(16px,2.9vh,28px) 0 0}
+  .side__fig img{height:100%;max-height:100%;left:auto;right:4%;transform:none}
+  .side__slash{height:60%;clip-path:polygon(76% 0,94% 0,70% 100%,52% 100%)}
+  .side__sq{right:0;top:34%;width:16px}
+  .side__tag{display:none}
   .side-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.1vh,20px) 24px;padding-top:clamp(12px,2.1vh,20px)}
   .side-stats .odo-n{font-size:clamp(26px,min(2.6vw,4vh),38px)}
   .side-stats__l{font-size:13px}
